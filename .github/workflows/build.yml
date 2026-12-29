@@ -47,7 +47,7 @@ jobs:
           # the oldest distro the release supports (issue #21). ubuntu-latest
           # moved to 26.04, which made v10.0.19-v10.0.22 need glibc 2.42.
           # 24.04 (glibc 2.39) keeps Ubuntu 24.04 LTS working. Update the
-          # "Supported Linux versions" table in README.md if you change this.
+          # "Linux versions" table in docs/DETAILS.md if you change this.
           - os: ubuntu-24.04
             artifact_name: AllInOneSnapchatDownloader-linux
             artifact_path: dist/AllInOneSnapchatDownloader-linux.tar.gz

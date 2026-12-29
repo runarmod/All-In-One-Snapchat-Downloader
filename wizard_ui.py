@@ -33,13 +33,12 @@ CHIP_IDLE = "#dbe4f0"
 SLIDE_DURATION = 0.22  # seconds
 SLIDE_INTERVAL = 10    # ms between animation frames
 
-# Anchors are README.md headings; tests/test_help_links.py checks they exist.
-README_URL = "https://github.com/ethanwheatthin/All-In-One-Snapchat-Downloader"
-GUIDE_GET_DATA = README_URL + "#get-your-snapchat-export"
-GUIDE_LOCAL_FILES = README_URL + "#which-method-to-choose"
-GUIDE_CHAT_MEDIA = README_URL + "#chat-media"
-
-
+# Anchors are headings in these files; tests/test_help_links.py checks them.
+REPO_URL = "https://github.com/runarmod/All-In-One-Snapchat-Downloader"
+GUIDE_GET_DATA = REPO_URL + "/blob/main/README.md#1-ask-snapchat-for-your-files"
+GUIDE_LOCAL_FILES = REPO_URL + "/blob/main/docs/DETAILS.md#which-method-to-choose"
+GUIDE_CHAT_MEDIA = REPO_URL + "/blob/main/docs/DETAILS.md#chat-media"
+# The original creator's Venmo, not this fork's.
 VENMO_URL = "https://account.venmo.com/u/ethan-c"
 
 
@@ -1029,23 +1028,28 @@ class RunStep(WizardStep):
         scrollbar.config(command=app.log_text.yview)
 
     def _build_support_card(self, parent):
-        """Narrow 'buy me a coffee' card beside the run/log card."""
+        """Narrow card for tipping the original creator, beside the run/log card."""
         card = ttk.Frame(parent, style="Card.TFrame", padding=12)
         card.grid(row=0, column=1, sticky="nsew", padx=(14, 0))
 
-        tk.Label(card, text="Enjoying the app?", bg=CARD, fg=TEXT,
-                 font=("Segoe UI", 10, "bold")).pack(anchor=tk.W)
+        tk.Label(card, text="Support the original creator", bg=CARD, fg=TEXT,
+                 font=("Segoe UI", 10, "bold"), wraplength=170,
+                 justify=tk.LEFT).pack(anchor=tk.W)
+        tk.Label(card, text="This app is based on ethanwheatthin's project. "
+                            "Tips go to them, not to the maker of this version.",
+                 bg=CARD, fg=MUTED, font=("Segoe UI", 8), wraplength=170,
+                 justify=tk.LEFT).pack(anchor=tk.W, pady=(2, 6))
         # QR code — scan with a phone instead of clicking
         try:
             self._venmo_qr = tk.PhotoImage(file=resource_path(
                 os.path.join("images", "venmo_qr.png")))
             tk.Label(card, image=self._venmo_qr, bg=CARD).pack(pady=(0, 2))
-            tk.Label(card, text="Scan to tip", bg=CARD, fg=MUTED,
+            tk.Label(card, text="Scan to tip ethanwheatthin", bg=CARD, fg=MUTED,
                      font=("Segoe UI", 8)).pack(pady=(0, 8))
         except Exception:
             pass  # missing asset — the button alone still works
 
-        ttk.Button(card, text="☕ Buy me a coffee",
+        ttk.Button(card, text="☕ Tip the creator",
                    command=lambda: webbrowser.open(VENMO_URL),
                    style="Secondary.TButton").pack(fill=tk.X)
 
